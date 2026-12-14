@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+int countColumnsAboveLimit(int numbers[][2],int rows,int columns,int limit)
+{
+    int count = 0;
+
+    for(int i = 0;i < columns;i++)
+    {
+        int sum = 0;
+
+        for(int j = 0;j < rows;j++)
+        {
+            sum += numbers[j][i];
+        }
+
+        if(sum > limit)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+int main()
+{
+    int numbers[3][2] = {
+    {4, 1},
+    {3, 5},
+    {2, 2}
+    };
+
+    int result;
+
+    result = countColumnsAboveLimit(numbers,3,2,8);
+
+    printf("Columns above limit:%d\n",result);
+
+    return 0;
+}
